@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login & Register</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!--  NAVBAR  -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand">Coral Coast Hotel</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="Room.html">Room</a></li>
+        <li class="nav-item"><a class="nav-link" href="Restaurant.html">Restaurant</a></li>
+        <li class="nav-item"><a class="nav-link" href="Gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="ContactUs.html">Contact</a></li>
+      </ul>
+
+      <!-- AUTH AREA -->
+      <div id="authArea"></div>
+    </div>
+  </div>
+</nav>
+
+<!--  LOGIN / REGISTER FORM -->
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card p-4" style="width:350px;">
+    
+    <h3 id="formTitle" class="text-center">Login</h3>
+
+    <input id="username" class="form-control mb-2" placeholder="Username">
+    <input id="password" type="password" class="form-control mb-3" placeholder="Password">
+
+    <select id="role" class="form-control mb-3" style="display:none;">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button id="submitBtn" class="btn btn-primary w-100" onclick="handleSubmit()">Login</button>
+
+    <p class="text-center mt-3">
+      <span id="toggleText">No account?</span>
+      <a href="#" onclick="toggleForm()">Register</a>
+    </p>
+
+  </div>
+</div>
+
+<!--  SCRIPT -->
+<script>
+let isLogin = true;
+
+// NAVBAR CONTROL
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+let authArea = document.getElementById("authArea");
+
+if(currentUser){
+  authArea.innerHTML = `
+    <span class="me-2">Hi, ${currentUser.username}</span>
+    <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+  `;
+}else{
+  authArea.innerHTML = `
+    <a href="auth.html" class="btn btn-sm btn-primary">Login</a>
+  `;
+}
+
+function logout(){
+  localStorage.removeItem("currentUser");
+  location.reload();
+}
+
+// TOGGLE LOGIN / REGISTER
+function toggleForm(){
+  isLogin = !isLogin;
+
+  if(isLogin){
+    formTitle.innerText = "Login";
+    submitBtn.innerText = "Login";
+    role.style.display = "none";
+    toggleText.innerText = "No account?";
+  }else{
+    formTitle.innerText = "Register";
+    submitBtn.innerText = "Register";
+    role.style.display = "block";
+    toggleText.innerText = "Already have account?";
+  }
+}
+
+// HANDLE LOGIN / REGISTER
+function handleSubmit(){
+  let u = username.value;
+  let p = password.value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  if(isLogin){
+    let found = users.find(x => x.username === u && x.password === p);
+
+    if(found){
+      localStorage.setItem("currentUser", JSON.stringify(found));
+
+      if(found.role === "admin"){
+        location="admin.html";
+      }else{
+        location="Home.html";
+      }
+
+    }else{
+      alert("Login failed!");
+    }
+
+  }else{
+    let r = role.value;
+
+    if(users.find(x => x.username === u)){
+      alert("User exists!");
+      return;
+    }
+
+    users.push({username:u, password:p, role:r});
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Register success!");
+    toggleForm();
+  }
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- footer -->
+    <footer style="border-top: 1px solid #ddd; padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+      <div style="margin-bottom: 15px;">
+          <strong>Coral Coast Hotel</strong><br>
+          Melaka, Malaysia
+      </div>
+      <div style="margin-bottom: 15px;">
+          <span>📍 Address: Pantai Puteri, Tanjung Kling,<br>Melaka</span> <br>
+          <span>📞 Phone: +06 238 5447</span> <br>
+          <span>✉️ Email:reservations@coralcoast.com.my</span>
+      </div>
+      <!-- Social Media -->
+      <div class="col-md-3 mb-4" style="margin-bottom: 15px;">
+          <h6 class="fw-bold">Follow Us</h6>
+          <a class="icon-link" href="Instagram.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a class="icon-link" href="Tiktok.web" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a class="icon-link" href="Facebook.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a class="icon-link" href="Youtube.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-youtube"></i>
+        </a>
+        </div>           
+      </div>
+
+      <div style="border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-size: 14px; color: black;">
+          <p>Privacy Policy | Terms of Service</p>
+          &copy; 2026 Coral Coast Hotel. All rights reserved.
+      </div>
+  </footer>
+</body>
+</html>

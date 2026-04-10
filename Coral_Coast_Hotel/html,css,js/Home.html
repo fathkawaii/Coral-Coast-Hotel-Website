@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coral Coast Homepage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand">Coral Coast Hotel</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <!-- NAVIGATION ABOVE -->
+              <li class="nav-item">
+                <a class="nav-link" href="Home.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Room.html">Room</a>
+              </li>
+    
+
+              <li class="nav-item">
+                <a class="nav-link" href="Restaurant.html">Restaurant</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="ContEvent.html">Conference and Event</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Gallery.html">Gallery</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="ContactUs.html">Contact us</a>
+              </li>
+
+              <li class="nav-item" id="AdminMenu">
+               <a class="nav-link text-danger" href="admin.html">Admin Panel</a>
+              </li>
+
+            </ul>
+
+          <div id="authArea"></div>
+          </div>
+        </div>
+      </nav>
+
+      <main>
+        <section class="homecontent">
+          <div class="homecontent-image">
+            <div class="slideshow-container">
+              <div class="slide fade">
+                  <img src="slide1hotel.jpg" alt="slideshow1">
+              </div>
+              <div class="slide fade">
+                  <img src="slide2hotel.jpg" alt="slideshow2">
+              </div>
+              <div class="slide fade">
+                  <img src="slide3hotel.jpg" alt="slideshow3">
+              </div>
+          </div>
+          </div>
+          <p><em>Hospitality is our Passion</em></p>
+        </section>
+
+        <section class="booking-section">
+          <div class="booking-form">
+            <p>Arrival Date:</p><input type="date" id="arrival" name="arrival" placeholder="Arrival" required>
+            <p>Departure Date:</p><input type="date" id="departure" name="departure" placeholder="Departure" required>
+            <select id="guest" name="guest" required>
+              <option value="" disabled selected>Guest</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4+">4+</option>
+            </select>
+            <button id="book-now" onclick="handleBooking()">BOOK NOW</button>
+          </div>
+        </section>
+
+        <section class="about-us">
+          <h1><strong>About Us</strong></h1>
+          <div class="about-content">
+            <p><strong>Welcome to Coral Coast Hotel</strong><br>
+              <br>Coral Coast is a charming beach front hotel in Pantai Puteri. <br>
+              It is renowned for its quality of service,caring staff and idyllic <br>
+              location. Offering affordable attractive and comfortable rooms as <br>
+              well as holiday packages such as our popular Dive Melaka Holiday <br>
+              and Yoga Holidays and Retreats. At Coral Coast Hotel you will find our <br>
+              International & Local Management team and staff will not only greet you <br>
+              on a personal level but will go out of their way to help you create a <br>
+              holiday in Terengganu that will be unforgettable. At Coral Coast Hotel <br>
+              we believe your experience can only be enhanced with 
+              our special fusion of:<br>
+              <br>*Affordable, relaxed and comfortable accommodation and surroundings<br>
+              *Friendly, professional & knowledgeable staff<br>
+              *Expert knowledge in Wellness, Diving & Adventure activities</p>
+            <img src="abouthotel.jpg" alt="hotel image" height="400" width="900">
+          </div>   
+        </section>
+        <section class="gallery">
+          <h2>Gallery</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item">
+            <img src="display1.jpg" alt="display image 1">
+            </div>
+            <div class="gallery-item">
+              <img src="display2.jpg" alt="display image 1">
+            </div>
+            <div class="gallery-item">
+              <img src="display3.jpg" alt="display image 1">
+            </div>
+            <div class="gallery-item">
+              <img src="display4.jpg" alt="display image 1">
+            </div>
+            <div class="gallery-item">
+              <img src="Auditorium.jpg" alt="display image 1">
+            </div>
+            <div class="gallery-item">
+              <img src="conference.jpg" alt="display image 1">
+            </div>
+          </div>
+        </section>
+      </main>
+      
+    <!-- footer -->
+    <footer style="border-top: 1px solid #ddd; padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+      <div style="margin-bottom: 15px;">
+          <strong>Coral Coast Hotel</strong><br>
+          Melaka, Malaysia
+      </div>
+      <div style="margin-bottom: 15px;">
+          <span>📍 Address: Pantai Puteri, Tanjung Kling,<br>Melaka</span> <br>
+          <span>📞 Phone: +06 238 5447</span> <br>
+          <span>✉️ Email:reservations@coralcoast.com.my</span>
+      </div>
+      <!-- Social Media -->
+      <div class="col-md-3 mb-4" style="margin-bottom: 15px;">
+          <h6 class="fw-bold">Follow Us</h6>
+          <a class="icon-link" href="Instagram.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a class="icon-link" href="Tiktok.web" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a class="icon-link" href="Facebook.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a class="icon-link" href="Youtube.png" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-youtube"></i>
+        </a>
+        </div>           
+      </div>
+
+      <div style="border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-size: 14px; color: black;">
+          <p>Privacy Policy | Terms of Service</p>
+          &copy; 2026 Coral Coast Hotel. All rights reserved.
+      </div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+ <script>
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+let authArea = document.getElementById("authArea");
+let adminMenu = document.getElementById("AdminMenu");
+
+// NAVBAR CONTROL
+if(currentUser){
+
+  // show logout & dashboard
+  authArea.innerHTML = `
+    <span class="me-2">Hi, ${currentUser.username}</span>
+    <button onclick="goDashboard()" class="btn btn-sm btn-success me-2">Dashboard</button>
+    <button onclick="logout()" class="btn btn-sm btn-danger">Logout</button>
+  `;
+
+  // hide admin menu if not admin
+  if(currentUser.role !== "admin"){
+    adminMenu.style.display = "none";
+  }
+
+}else{
+  authArea.innerHTML = `
+    <a href="auth.html" class="btn btn-sm btn-primary">Login</a>
+  `;
+}
+
+// BOOKING FUNCTION
+function handleBooking(){
+  let arrival = document.getElementById("arrival").value;
+  let departure = document.getElementById("departure").value;
+  let guest = document.getElementById("guest").value;
+
+  let user = JSON.parse(localStorage.getItem("currentUser"));
+
+  if(!user){
+    alert("Please login first!");
+    window.location.href = "auth.html";
+    return;
+  }
+
+  let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+  bookings.push({
+    username: user.username,
+    arrival,
+    departure,
+    guest
+  });
+
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  alert("Booking successful!");
+}
+
+// LOGOUT
+function logout(){
+  localStorage.removeItem("currentUser");
+  window.location.href = "auth.html";
+}
+
+// DASHBOARD
+function goDashboard(){
+  let user = JSON.parse(localStorage.getItem("currentUser"));
+
+  if(user.role === "admin"){
+    window.location.href = "admin.html";
+  }else{
+    window.location.href = "user.html";
+  }
+}
+</script>
+
+</body>
+</html>

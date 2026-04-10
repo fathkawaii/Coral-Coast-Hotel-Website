@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coral Coast Restaurant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand">Coral Coast Hotel</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <!-- NAVIGATION ABOVE -->
+              <li class="nav-item">
+                <a class="nav-link" href="Home.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Room.html">Room</a>
+              </li>
+    
+
+              <li class="nav-item">
+                <a class="nav-link" href="Restaurant.html">Restaurant</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="ContEvent.html">Conference and Event</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Gallery.html">Gallery</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="ContactUs.html">Contact us</a>
+              </li>
+            </ul>
+            
+          </div>
+        </div>
+      </nav>
+
+    <section class="hero text-center py-5" style="background-image: url('backRest.jpg'); background-size: cover; background-position: center;">
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center" style="height: 200px; background: transparent;">
+                <h2 class="text-white">CORAL COAST RESTAURANT</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>About Our Dining Restaurant</h1>
+                    <br>
+                    <p>Welcome to Coral Coast Hotel, where culinary excellence meets warm hospitality. Nestled<br>
+                      in the heart of our hotel, our restaurant offers a delightful dining experience that caters to<br>
+                      all tastes. Indulge in a carefully crafted menu featuring a blend of international cuisines<br>
+                      and local flavors, prepared by our skilled chefs using the freshest ingredients. Whether<br>
+                      you're starting your day with a hearty breakfast, enjoying a leisurely lunch, or celebrating<br>
+                      with an elegant dinner, we promise a meal to remember. Our inviting ambiance is perfect<br>
+                      for any occasion which is can be it a romantic dinner, a family gathering, or a casual<br>
+                      meeting with friends. With an extensive wine list, handcrafted cocktails, and impeccable<br>
+                      service, we aim to make every moment special. Join us at Coral Coast Hotel for an<br>
+                      unforgettable culinary journey. Let us take care of everything while you savor the flavors of our exceptional dishes.
+                      We look forward to serving you soon!</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="image-box" style="width: 100%; /* Ensure the image takes up the full width of its container */
+                    height: 400px; /* Set a consistent height */
+                    object-fit: cover; /* Ensure the image fills the area without distortion */
+                    border-radius: 10px; /* Keep the rounded corners */; background-image: url('Dining.jpg'); background-size: cover; background-position: center;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section text-center">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <div class="text-section text-md-start">
+                <h2 class="mb-3">True South Dining Room</h2>
+                <p class="mb-4">The acclaimed True South Dining Room at our hotel embodies the pinnacle of sophisticated<br>
+                  and elegant dining. Embark on a culinary journey to one of the premier restaurants, where<br>
+                  guests are treated to a delightful and unexpected gastronomic experience.</p>
+                <div class="btn-group">
+                    <a href="Menu.html" class="btn btn-outline-dark">View Menus</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="image-box" style="text-align: center;">
+                    <img src="RestFood.jpg" alt="Food Image" style="
+                        max-width: 100%; /* Ensure it doesn’t overflow */
+                        height: auto; /* Maintain aspect ratio */
+                        display: inline-block;
+                        border-radius: 10px; /* Keep rounded corners */
+                        border: 55px solid #f4f1e9; /* Add border like in the image */
+                    ">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5">
+        <div class="container">
+            <h4 class="text-center mb-3">Reservation</h4>
+            <form>
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                </div>
+                <div class="mb-3">
+                    <label for="room" class="form-label">Room Number</label>
+                    <input type="text" class="form-control" id="room" placeholder="Room number">
+                </div>
+                <div class="mb-3">
+                    <label for="guests" class="form-label">Number of Guests</label>
+                    <select id="guests" class="form-select">
+                        <option selected>Choose...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="4">5</option>
+                        <option value="4">6</option>
+                        <option value="4">7</option>
+                        <option value="4">8</option>
+                        <option value="4">9</option>
+                        <option value="4">10</option>
+                    </select>
+                </div>
+                <!-- Vegetarian Option -->
+                <div class="mb-3">
+                  <label for="vegetarian" class="form-label">Are you a vegetarian?</label>
+                  <div>
+                    <input type="radio" id="vegetarian-yes" name="vegetarian" value="Yes">
+                    <label for="vegetarian-yes">Yes</label>
+                    <input type="radio" id="vegetarian-no" name="vegetarian" value="No">
+                    <label for="vegetarian-no">No</label>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <button type="button" class="btn btn-light-brown" onclick="generateSummary()">Book Table</button>
+                </div>               
+            </form>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="bg-light py-5">
+      <div class="container">
+        <h4 class="text-center mb-3">What Our Customers Say</h4>
+        <div class="row">
+          <div class="col-md-4 mb-4">
+              <div class="card">
+                  <div class="card-body">
+                      <p>"The food was absolutely amazing! I was so impressed by the variety and quality. Highly recommend!"</p>
+                      <h6>- Sarah T.</h6>
+                      <p class="text-muted">5 stars</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-4 mb-4">
+              <div class="card">
+                  <div class="card-body">
+                      <p>"The atmosphere was so relaxing and the service was top-notch. Will definitely return!"</p>
+                      <h6>- Mark L.</h6>
+                      <p class="text-muted">4.5 stars</p>
+                  </div>
+              </div>
+          </div>
+          <div class="col-md-4 mb-4">
+              <div class="card">
+                  <div class="card-body">
+                      <p>"I had a wonderful time. The staff made sure everything was perfect for my family, and the food was exceptional."</p>
+                      <h6>- Emily D.</h6>
+                      <p class="text-muted">5 stars</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+    <!-- footer -->
+      <footer style="border-top: 1px solid #ddd; padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+        <div style="margin-bottom: 15px;">
+            <strong>Coral Coast Hotel</strong><br>
+            Melaka, Malaysia
+        </div>
+        <div style="margin-bottom: 15px;">
+            <span>📍 Address: Pantai Puteri, Tanjung Kling,<br>Melaka</span> <br>
+            <span>📞 Phone: +06 238 5447</span> <br>
+            <span>✉️ Email:reservations@coralcoast.com.my</span>
+        </div>
+        <!-- Social Media -->
+        <div class="col-md-3 mb-4" style="margin-bottom: 15px;">
+            <h6 class="fw-bold">Follow Us</h6>
+            <a class="icon-link" href="Instagram.png" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i>
+          </a>
+          <a class="icon-link" href="Tiktok.web" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-tiktok"></i>
+          </a>
+          <a class="icon-link" href="Facebook.png" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook"></i>
+          </a>
+          <a class="icon-link" href="Youtube.png" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-youtube"></i>
+          </a>
+          </div>           
+        </div>
+
+        <div style="border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px; font-size: 14px; color: black;">
+            <p>Privacy Policy | Terms of Service</p>
+            &copy; 2026 Coral Coast Hotel. All rights reserved.
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
